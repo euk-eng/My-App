@@ -1,0 +1,11 @@
+﻿<StackLayout #layout backgroundColor="#ffffff" class="p-16">
+  <Label [text]="estadoAnimacion" class="h3 m-b-12" textWrap="true"></Label>
+
+  <StackLayout #tarjeta backgroundColor="#e3f2fd" class="p-16 m-b-12">
+    <Label text="Tarjeta animada" class="h2"></Label>
+    <Label text="Prueba color con delay y transformaciones del anexo." textWrap="true"></Label>
+  </StackLayout>
+
+  <Button text="Animar fondo (delay)" (tap)="animarColorConDelay()" class="btn btn-primary m-b-8"></Button>
+  <Button text="Animar anexo (escala/rotación)" (tap)="animarPropiedadesAnexo()" class="btn btn-outline"></Button>
+</StackLayout>
