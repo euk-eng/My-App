@@ -1,13 +1,16 @@
-import { NgModule } from '@angular/core'
-import { Routes } from '@angular/router'
-import { NativeScriptRouterModule } from '@nativescript/angular'
+﻿import { NgModule } from "@angular/core";
+import { Routes } from "@angular/router";
+import { NativeScriptRouterModule } from "@nativescript/angular";
+import { SettingsComponent } from "./settings.component";
+import { EditarNombreComponent } from "./editar-nombre.component";
 
-import { SettingsComponent } from './settings.component'
-
-const routes: Routes = [{ path: '', component: SettingsComponent }]
+const routes: Routes = [
+  { path: "", component: SettingsComponent },
+  { path: "editar-nombre", component: EditarNombreComponent }
+];
 
 @NgModule({
   imports: [NativeScriptRouterModule.forChild(routes)],
-  exports: [NativeScriptRouterModule],
+  exports: [NativeScriptRouterModule]
 })
 export class SettingsRoutingModule {}

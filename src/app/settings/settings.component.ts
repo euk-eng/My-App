@@ -1,23 +1,25 @@
-import { Component, OnInit } from '@angular/core'
-import { RadSideDrawer } from 'nativescript-ui-sidedrawer'
-import { Application } from '@nativescript/core'
+﻿import { Component, OnInit } from "@angular/core";
+import { ApplicationSettings } from "@nativescript/core";
+import { RouterExtensions } from "@nativescript/angular";
 
 @Component({
-  standalone: false,
-  selector: 'Settings',
-  templateUrl: './settings.component.html',
+  selector: "ns-settings",
+  templateUrl: "./settings.component.html"
 })
 export class SettingsComponent implements OnInit {
-  constructor() {
-    // Use the component constructor to inject providers.
-  }
+  nombreUsuario = "Invitado";
+
+  constructor(private routerExtensions: RouterExtensions) {}
 
   ngOnInit(): void {
-    // Init your component properties here.
+    this.cargarNombre();
   }
 
-  onDrawerButtonTap(): void {
-    const sideDrawer = <RadSideDrawer>Application.getRootView()
-    sideDrawer.showDrawer()
+  cargarNombre(): void {
+    this.nombreUsuario = ApplicationSettings.getString("nombreUsuario", "Invitado");
+  }
+
+  irAEditar(): void {
+    this.routerExtensions.navigate(["/settings/editar-nombre"]);
   }
 }

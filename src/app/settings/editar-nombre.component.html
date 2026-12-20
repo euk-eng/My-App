@@ -1,0 +1,33 @@
+﻿<ActionBar title="Editar usuario"></ActionBar>
+
+<StackLayout class="p-16">
+  <Label text="Nombre de usuario" class="h3 m-b-8"></Label>
+  <TextField
+    #usuarioCtrl="ngModel"
+    [(ngModel)]="nombreUsuario"
+    required
+    minlength="3"
+    hint="Ingresa tu nombre de usuario"
+    class="input m-b-8">
+  </TextField>
+
+  <Label
+    *ngIf="usuarioCtrl.invalid && usuarioCtrl.touched"
+    text="* Campo obligatorio"
+    color="#c62828"
+    textWrap="true">
+  </Label>
+  <Label
+    *ngIf="errorMensaje"
+    [text]="errorMensaje"
+    color="#c62828"
+    textWrap="true">
+  </Label>
+
+  <Button
+    text="Guardar"
+    (tap)="guardarNombre()"
+    [isEnabled]="usuarioCtrl.valid"
+    class="btn btn-primary m-t-16">
+  </Button>
+</StackLayout>
