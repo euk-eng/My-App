@@ -1,0 +1,6 @@
+﻿<Label text="Leer ahora" class="h2 p-x-16 p-t-12" />
+<ListView items="{{ leerAhoraList$ | async }}" height="200">
+  <ng-template let-item="item">
+    <Label text="{{ item }}" class="p-12" />
+  </ng-template>
+</ListView>
