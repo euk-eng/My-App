@@ -1,0 +1,10 @@
+﻿<ActionBar title="Noticias"></ActionBar>
+<ScrollView>
+  <StackLayout class="p-16">
+    <StackLayout *ngFor="let item of noticias" class="mb-12 p-12">
+      <Label [text]="item.titulo" class="h2"></Label>
+      <Label [text]="item.resumen" textWrap="true"></Label>
+      <Button text="Ver detalle" (tap)="irADetalle(item)"></Button>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>
