@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core'
+﻿import { Component, OnInit } from '@angular/core'
 import { NavigationEnd, Router } from '@angular/router'
 import { RouterExtensions } from '@nativescript/angular'
 import {
@@ -44,9 +44,12 @@ export class AppComponent implements OnInit {
       transition: {
         name: 'fade',
       },
+      clearHistory: true,
     })
 
-    const sideDrawer = <RadSideDrawer>Application.getRootView()
-    sideDrawer.closeDrawer()
+    const sideDrawer = Application.getRootView() as RadSideDrawer
+    if (sideDrawer && typeof sideDrawer.closeDrawer === 'function') {
+      sideDrawer.closeDrawer()
+    }
   }
 }
