@@ -1,0 +1,9 @@
+﻿<StackLayout class="p-16">
+  <Label text="Cámara y compartir" class="h2 m-b-8" />
+  <Button
+    text="Tomar foto y compartir"
+    (tap)="tomarYCompartirFoto()"
+    class="btn btn-primary m-b-12" />
+  <Label [text]="estadoPermiso" class="m-b-12" textWrap="true" />
+  <Image *ngIf="ultimaFoto" [src]="ultimaFoto" height="260" stretch="aspectFit" />
+</StackLayout>
