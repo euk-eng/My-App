@@ -1,0 +1,30 @@
+﻿<StackLayout class="p-16">
+  <Label text="Título (obligatorio, mín. 4 caracteres)" class="h3 m-b-4"></Label>
+  <TextField
+    #tituloCtrl="ngModel"
+    [(ngModel)]="titulo"
+    required
+    minlen="4"
+    hint="Ingresa el título"
+    class="input m-b-4">
+  </TextField>
+  <Label *ngIf="tituloCtrl.hasError('required') && tituloCtrl.touched" text="* Campo obligatorio" color="red"></Label>
+  <Label *ngIf="!tituloCtrl.hasError('required') && tituloCtrl.hasError('minlen')" text="* Mínimo 4 caracteres" color="red"></Label>
+
+  <Label text="Resumen (obligatorio)" class="h3 m-t-12 m-b-4"></Label>
+  <TextView
+    #resumenCtrl="ngModel"
+    [(ngModel)]="resumen"
+    required
+    hint="Ingresa el resumen"
+    class="input m-b-4">
+  </TextView>
+  <Label *ngIf="resumenCtrl.hasError('required') && resumenCtrl.touched" text="* Campo obligatorio" color="red"></Label>
+
+  <Button
+    text="Guardar cambios"
+    (tap)="onGuardar()"
+    [isEnabled]="tituloCtrl.valid && resumenCtrl.valid"
+    class="btn btn-primary m-t-16">
+  </Button>
+</StackLayout>
