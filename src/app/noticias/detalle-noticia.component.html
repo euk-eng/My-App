@@ -1,6 +1,7 @@
 ﻿<ActionBar title="Detalle"></ActionBar>
 <StackLayout class="p-16">
-  <Label [text]="noticia.titulo" class="h1 mb-8"></Label>
-  <Label [text]="noticia.resumen" textWrap="true" class="mb-16"></Label>
-  <Button text="Volver" (tap)="volver()"></Button>
+  <Image [src]="noticia.imagen" width="90" height="90" class="m-b-12"></Image>
+  <Label [text]="noticia.titulo" class="h1 m-b-8" textWrap="true"></Label>
+  <Label [text]="noticia.resumen" textWrap="true" class="m-b-16"></Label>
+  <Button text="Volver" (tap)="volver()" class="btn btn-primary"></Button>
 </StackLayout>

@@ -1,11 +1,13 @@
 ﻿<ActionBar title="Noticias"></ActionBar>
-<ScrollView>
-  <StackLayout class="p-16">
-    <Label [text]="avisoPlataforma" class="badge-plataforma" textWrap="true"></Label>
-    <StackLayout *ngFor="let item of noticias" class="mb-12 p-12">
-      <Label [text]="item.titulo" class="h2"></Label>
-      <Label [text]="item.resumen" textWrap="true"></Label>
-      <Button text="Ver detalle" (tap)="irADetalle(item)"></Button>
-    </StackLayout>
-  </StackLayout>
-</ScrollView>
+
+<ListView [items]="noticias" (itemTap)="onItemTap($event)" class="list-group">
+  <ng-template let-item="item">
+    <FlexboxLayout flexDirection="row" alignItems="center" class="list-group-item p-10">
+      <Image [src]="item.imagen" stretch="aspectFill" width="60" height="60" class="m-r-12"></Image>
+      <StackLayout width="78%">
+        <Label [text]="item.titulo" class="h2"></Label>
+        <Label [text]="item.resumen" textWrap="true"></Label>
+      </StackLayout>
+    </FlexboxLayout>
+  </ng-template>
+</ListView>

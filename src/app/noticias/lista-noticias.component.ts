@@ -1,36 +1,41 @@
-﻿import { Component, OnInit, NO_ERRORS_SCHEMA } from '@angular/core'
-import { RouterExtensions, NativeScriptCommonModule } from '@nativescript/angular'
-import { Page } from '@nativescript/core'
-import { NoticiasService, NoticiaItem } from '../core/noticias.service'
+﻿import { Component } from "@angular/core";
+import { ItemEventData } from "@nativescript/core";
+import { RouterExtensions } from "@nativescript/angular";
+
+export interface NoticiaItem {
+  id: number;
+  titulo: string;
+  resumen: string;
+  imagen: string;
+}
 
 @Component({
-  selector: 'ns-lista-noticias',
-  templateUrl: './lista-noticias.component.html',
-  styleUrls: ['./lista-noticias.component.css'],
-  imports: [NativeScriptCommonModule],
-  schemas: [NO_ERRORS_SCHEMA],
+  selector: "ns-lista-noticias",
+  templateUrl: "./lista-noticias.component.html",
+  styleUrls: ["./lista-noticias.component.css"]
 })
-export class ListaNoticiasComponent implements OnInit {
-  noticias: NoticiaItem[] = []
-  avisoPlataforma = ''
-
-  constructor(
-    private noticiasService: NoticiasService,
-    private routerExtensions: RouterExtensions,
-    private page: Page
-  ) {}
-
-  ngOnInit(): void {
-    this.noticias = this.noticiasService.getNoticias()
-
-    if (this.page.android) {
-      this.avisoPlataforma = 'Ejecutándose en Android'
+export class ListaNoticiasComponent {
+  noticias: NoticiaItem[] = [
+    {
+      id: 1,
+      titulo: "Lanzamiento NativeScript 9",
+      resumen: "Novedades en runtime y tooling.",
+      imagen: "res://icon"
+    },
+    {
+      id: 2,
+      titulo: "Ruteo modular en Angular",
+      resumen: "Separacion con forRoot y forChild.",
+      imagen: "res://icon"
     }
-  }
+  ];
 
-  irADetalle(noticia: NoticiaItem): void {
-    this.routerExtensions.navigate(['/noticias/detalle'], {
-      state: { noticia },
-    })
+  constructor(private routerExtensions: RouterExtensions) {}
+
+  onItemTap(args: ItemEventData): void {
+    const noticia = this.noticias[args.index];
+    this.routerExtensions.navigate(["/noticias/detalle"], {
+      state: { noticia }
+    });
   }
 }

@@ -17,11 +17,11 @@ export class NoticiasService {
     {
       id: 2,
       titulo: 'Ruteo modular en Angular',
-      resumen: 'Separación con forRoot y forChild.',
+      resumen: 'Separacion con forRoot y forChild.',
     },
   ]
 
   getNoticias(): NoticiaItem[] {
-    return this.noticias
+    return this.noticias;
   }
 }
