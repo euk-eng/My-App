@@ -1,27 +1,19 @@
-﻿import { Injectable } from '@angular/core'
+﻿import { Injectable } from "@angular/core";
 
-export interface NoticiaItem {
-  id: number
-  titulo: string
-  resumen: string
+export interface Noticia {
+  id: number;
+  titulo: string;
+  resumen: string;
 }
 
 @Injectable()
 export class NoticiasService {
-  private readonly noticias: NoticiaItem[] = [
-    {
-      id: 1,
-      titulo: 'Lanzamiento NativeScript 9',
-      resumen: 'Novedades en runtime y tooling.',
-    },
-    {
-      id: 2,
-      titulo: 'Ruteo modular en Angular',
-      resumen: 'Separacion con forRoot y forChild.',
-    },
-  ]
+  private readonly items: Noticia[] = [
+    { id: 1, titulo: "Arquitectura modular en Angular", resumen: "Separacion por features y rutas hijas." },
+    { id: 2, titulo: "Estilos nativos en Android e iOS", resumen: "Uso de hojas especificas y recursos en App_Resources." }
+  ];
 
-  getNoticias(): NoticiaItem[] {
-    return this.noticias;
+  obtenerNoticias(): Noticia[] {
+    return this.items;
   }
 }

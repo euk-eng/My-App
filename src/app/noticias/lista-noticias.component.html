@@ -1,13 +1,13 @@
-﻿<ActionBar title="Noticias"></ActionBar>
+﻿<ActionBar title="Noticias" class="action-bar"></ActionBar>
 
-<ListView [items]="noticias" (itemTap)="onItemTap($event)" class="list-group">
-  <ng-template let-item="item">
-    <FlexboxLayout flexDirection="row" alignItems="center" class="list-group-item p-10">
-      <Image [src]="item.imagen" stretch="aspectFill" width="60" height="60" class="m-r-12"></Image>
-      <StackLayout width="78%">
-        <Label [text]="item.titulo" class="h2"></Label>
-        <Label [text]="item.resumen" textWrap="true"></Label>
-      </StackLayout>
-    </FlexboxLayout>
-  </ng-template>
-</ListView>
+<ScrollView>
+  <StackLayout class="p-16 contenedor-noticias">
+    <Label [text]="avisoPlataforma" class="badge-plataforma" textWrap="true"></Label>
+
+    <StackLayout *ngFor="let item of noticias" class="tarjeta-noticia p-12 m-b-10">
+      <Label [text]="item.titulo" class="h3" textWrap="true"></Label>
+      <Label [text]="item.resumen" class="body" textWrap="true"></Label>
+      <Button text="Ver detalle" (tap)="irADetalle(item)" class="btn btn-primary"></Button>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

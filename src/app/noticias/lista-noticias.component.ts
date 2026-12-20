@@ -1,39 +1,31 @@
-﻿import { Component } from "@angular/core";
-import { ItemEventData } from "@nativescript/core";
+﻿import { Component, OnInit } from "@angular/core";
+import { isAndroid, Page } from "@nativescript/core";
 import { RouterExtensions } from "@nativescript/angular";
-
-export interface NoticiaItem {
-  id: number;
-  titulo: string;
-  resumen: string;
-  imagen: string;
-}
+import { NoticiasService, Noticia } from "../core/noticias.service";
 
 @Component({
   selector: "ns-lista-noticias",
   templateUrl: "./lista-noticias.component.html",
   styleUrls: ["./lista-noticias.component.css"]
 })
-export class ListaNoticiasComponent {
-  noticias: NoticiaItem[] = [
-    {
-      id: 1,
-      titulo: "Lanzamiento NativeScript 9",
-      resumen: "Novedades en runtime y tooling.",
-      imagen: "res://icon"
-    },
-    {
-      id: 2,
-      titulo: "Ruteo modular en Angular",
-      resumen: "Separacion con forRoot y forChild.",
-      imagen: "res://icon"
+export class ListaNoticiasComponent implements OnInit {
+  noticias: Noticia[] = [];
+  avisoPlataforma = "";
+
+  constructor(
+    private noticiasService: NoticiasService,
+    private routerExtensions: RouterExtensions,
+    private page: Page
+  ) {}
+
+  ngOnInit(): void {
+    this.noticias = this.noticiasService.obtenerNoticias();
+    if (isAndroid || this.page.android) {
+      this.avisoPlataforma = "Modo nativo Android activo";
     }
-  ];
+  }
 
-  constructor(private routerExtensions: RouterExtensions) {}
-
-  onItemTap(args: ItemEventData): void {
-    const noticia = this.noticias[args.index];
+  irADetalle(noticia: Noticia): void {
     this.routerExtensions.navigate(["/noticias/detalle"], {
       state: { noticia }
     });
