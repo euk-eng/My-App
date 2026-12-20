@@ -1,0 +1,16 @@
+﻿<GridLayout rows="*">
+  <MapView
+    row="0"
+    [latitude]="latitude"
+    [longitude]="longitude"
+    [zoom]="zoom"
+    (mapReady)="onMapReady($event)">
+  </MapView>
+  <Button
+    row="0"
+    text="Centrar"
+    horizontalAlignment="right"
+    verticalAlignment="top"
+    margin="16"
+    class="btn btn-primary" />
+</GridLayout>
