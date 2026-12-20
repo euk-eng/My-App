@@ -1,0 +1,21 @@
+﻿<ActionBar title="Favoritos" class="action-bar"></ActionBar>
+
+<StackLayout class="p-12">
+  <Button text="Actualizar" (tap)="cargarFavoritos()" class="btn btn-outline m-b-8"></Button>
+
+  <Label
+    *ngIf="favoritos.length === 0"
+    text="Aún no tienes elementos guardados en favoritos."
+    textWrap="true"
+    class="m-t-12"
+  ></Label>
+
+  <ListView *ngIf="favoritos.length > 0" [items]="favoritos" class="list-group">
+    <ng-template let-fav="item">
+      <GridLayout columns="*, auto" class="p-12 list-group-item">
+        <Label col="0" [text]="fav.nombre" verticalAlignment="center" textWrap="true"></Label>
+        <Button col="1" text="Quitar" (tap)="quitar(fav.nombre)" class="btn btn-link"></Button>
+      </GridLayout>
+    </ng-template>
+  </ListView>
+</StackLayout>

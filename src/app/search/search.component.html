@@ -1,13 +1,19 @@
-<ActionBar class="action-bar">
-  <NavigationButton visibility="hidden"></NavigationButton>
-  <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Search" colSpan="2"></Label>
+﻿<ActionBar title="Search" class="action-bar"></ActionBar>
 
-    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
-  </GridLayout>
-</ActionBar>
+<StackLayout class="p-12">
+  <SearchBar hint="Buscar..." [(ngModel)]="terminoBusqueda" (textChange)="filtrar()"></SearchBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf002;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
-</GridLayout>
+  <ListView [items]="resultados" class="list-group">
+    <ng-template let-item="item">
+      <GridLayout columns="*, auto" class="p-12 list-group-item">
+        <Label col="0" [text]="item.nombre" verticalAlignment="center" textWrap="true"></Label>
+        <Button
+          col="1"
+          [text]="esFavorito(item.nombre) ? '★' : '☆'"
+          class="btn"
+          (tap)="onTapFavorito(item.nombre)"
+        ></Button>
+      </GridLayout>
+    </ng-template>
+  </ListView>
+</StackLayout>
