@@ -26,3 +26,7 @@ typings/
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
+
+TESTS.XML
+TESTS-*.xml
+scripts/patch-karma.cjs

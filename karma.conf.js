@@ -28,7 +28,16 @@ module.exports = function (config) {
     // test results reporter to use
     // possible values: 'dots', 'progress'
     // available reporters: https://npmjs.org/browse/keyword/karma-reporter
-    reporters: ['progress'],
+    reporters: ['progress', 'junit'],
+    junitReporter: {
+      outputDir: process.env.JUNIT_REPORT_PATH || ".",
+      outputFile: process.env.JUNIT_REPORT_NAME || "TESTS.XML",
+      suite: "",
+      useBrowserName: false,
+      nameFormatter: undefined,
+      classNameFormatter: undefined,
+      properties: {}
+    },
 
     // configure optional coverage, enable via --env.codeCoverage
     coverageReporter: {
